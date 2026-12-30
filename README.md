@@ -84,12 +84,15 @@ pickguard, are not in this repository yet. The `wiring/` and `preamp/`
 folders hold the older KiCad projects from the eight-switch era.
 
 > **Known schematic typo:** U2 is labelled TEC3-2410UI, which is a 3.3 V
-> output variant and is not the part intended. The intended converter is
-> something like a RAC20-15DK; the exact part number still needs to be
-> confirmed and the symbol corrected in KiCad. Note that a RAC20-15DK
-> itself is a mains-input AC/DC module with ±15 V outputs, so if that is
-> the exact part, it belongs in the pedalboard injector box rather than in
-> the guitar on the TRS ring. The voltage and current budget of the power
+> output variant and is not the part intended. The converter is something
+> like a RAC20-15DK, and it might have been the 12 V variant; the exact
+> part number still needs to be confirmed and the symbol corrected in
+> KiCad. Only the positive output is used, because the preamp runs on a
+> single rail with a half-rail bias divider; the negative output is
+> unused. The point of the converter is simply to get more than 9 V for
+> op-amp headroom. Note that a RAC20-15DK itself is a mains-input AC/DC
+> module, so the exact part in the guitar is probably a low-voltage
+> DC-DC cousin of it. The voltage and current budget of the power
 > injector on the TRS ring also still need to be recorded here.
 
 ## Clean boost circuit
