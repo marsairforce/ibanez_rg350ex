@@ -1,5 +1,29 @@
 # Change log
 
+## 2026-12-30
+
+Unarchived this repository and updated the documentation to match the guitar
+as it stands now. The exact date of the work below was not recorded at the
+time; it happened after the 2019 entries.
+
+The guitar had been archived in my mind as done, until a corroded switch, a
+flaky patch cord jack, and a loose knob warranted a tune-up. That led to
+simplifying the wiring: in practice I did not need the phase-invert switch,
+the coil split switches, or the tone control knob, so they are gone. Four
+toggle switches remain, configuring the two Invader pickups as a single
+pickup, both in parallel, or both in series. Tone shaping happens in Reaper
+now.
+
+The aluminium pickguard was replaced with a 3D printed one, traced and
+adjusted from a photo of the old guard, with only the holes the current
+configuration needs. Arbitrary pickguards with arbitrary holes are quick now,
+compared with $60 blanks and an afternoon with a drill and box cutter.
+
+The clean boost and TRS power work was iterative with no schematic, so I drew
+one today. The KiCad source and the FreeCAD pickguard model are still local
+and need to be filed into this repository. The eight-switch documentation
+moved to `docs/history-eight-switch.md`.
+
 ## 2019-05-15
 
 The circuit boards for the boost circuit came in the mail. Assemble these. Put it into the guitar. Build the power junction box pedal.

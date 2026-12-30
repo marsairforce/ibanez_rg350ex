@@ -1,164 +1,173 @@
 # Ibanez RG350EX
 
-An Ibanez RG350EX with Seymour Duncan Invader pickups and custom wiring.
+An Ibanez RG350EX with two Seymour Duncan Invader pickups, custom switching,
+and an onboard clean boost. This is partly an instruction manual for myself so
+I can always remember how my guitar works, and partly in hopes it will be
+interesting or thought provoking to other musicians. Feedback and ideas to
+improve things are welcome.
 
-![guitar](photos/IMG_5855.jpg)
+![The guitar in its earlier eight-switch, aluminium-pickguard configuration](photos/IMG_5855.jpg)
 
-These switches allow for me to have 20 different configurations of the two pickups
+*The guitar in its earlier configuration. A photo of the current printed
+pickguard still needs to be added.*
 
-* Just one pickup
-* Both pickups, in series or parallel
-* Phase reversing of the pickups
-* Coil splitting (series or parallel)
+## Current configuration
 
-I posted this in hopes it will be interesting or thought provoking to other musicians. And to welcome feedback for ideas to improve things.
+The guitar used to have eight switches: pickup selection, phase reversing,
+coil series/parallel switching, and a tone control cut-out, giving
+[20 different configurations](docs/history-eight-switch.md). In practice I
+did not need all of those switches, so the guitar has been simplified to the
+configurations I actually use:
 
-If anything else an instruction manual for myself so I can always remember how my guitar works.
+* Just one pickup (neck or bridge)
+* Both pickups in parallel
+* Both pickups in series
+
+Removed in the simplification:
+
+* The phase-invert switch
+* The coil split / coil series-parallel switches. Each pickup's white and red
+  wires are now hard-soldered together, so each Invader always runs as a
+  series humbucker.
+* The tone control knob. Practically, I can use Reaper plugins to better
+  sculpt the sound than a magic capacitor and a resistor.
+
+The new switch configuration would have left holes in the old water-jet-cut
+aluminium pickguard, so the pickguard is now 3D printed: I took a picture of
+the old one, traced it, adjusted it, and printed it with only the holes the
+current configuration needs, then moved the parts over. Being able to make
+any arbitrary pickguard with arbitrary holes pretty quickly is a big change
+from buying pickguard blanks for $60 and spending an afternoon with a drill
+and box cutter manipulating the cutouts.
+
+The guitar sounds and works great now.
+
+## Switch function
+
+Four toggle switches cross-connect the two pickups. Each switch is a changeover
+(SPDT) switch; only one pole of each DPDT toggle is used. The table below is
+written in terms of the schematic connections, because which physical
+direction of a toggle is which still needs to be confirmed against the guitar.
+
+| Switch | Common | Position 1 | Position 3 |
+|:-------|:-------|:-----------|:-----------|
+| SW1 | Neck pickup black (high side) | Connected to output (volume control) | Connected to bridge pickup green |
+| SW3 | Neck pickup green (low side) | Connected to ground | Connected to bridge pickup black |
+| SW2 | Bridge pickup black (high side) | Connected to output (volume control) | Connected to neck pickup green |
+| SW4 | Bridge pickup green (low side) | Connected to ground | Connected to neck pickup black |
+
+Useful configurations, derived from the schematic:
+
+| Mode | SW1 | SW3 | SW2 | SW4 | Notes |
+|:-----|:---:|:---:|:---:|:---:|:------|
+| Neck pickup only | 1 | 1 | 1 | 3 | Bridge pickup shorted out |
+| Bridge pickup only | 1 | 3 | 1 | 1 | Neck pickup shorted out |
+| Both, parallel | 1 | 1 | 1 | 1 | |
+| Both, series | 1 | 3 | 3 | 1 | Output, then neck, then bridge, then ground |
+| Both, series (other order) | 3 | 1 | 1 | 3 | Output, then bridge, then neck, then ground. Tonally identical to the row above. |
+| Mute | 3 | 3 | 3 | 3 | Pickups form a closed loop, disconnected from the output |
+
+There is a single 1 MΩ volume control and no tone control.
+
+## Schematic
+
+This work was all iterative, so there was no schematic for it until
+2026-12-30, when I drew one: pickup switching, volume, preamp, relay, TRS
+power, and the DC-DC converter.
+
+![Current wiring schematic](doc/current-wiring-schematic.png)
+
+![Current preamp schematic](doc/current-preamp-schematic.png)
+
+The KiCad source for this schematic, and the FreeCAD model for the printed
+pickguard, are not in this repository yet. The `wiring/` and `preamp/`
+folders hold the older KiCad projects from the eight-switch era.
+
+> **To verify:** the schematic labels the DC-DC converter U2 as a
+> TEC3-2410UI. That part number is the 3.3 V output variant, which does not
+> match the 12 V rail described below (that would be a TEC3-2412UI) or what
+> a TL071 wants for a supply. The symbol is probably a placeholder for
+> whatever variant is actually in the guitar. Check the part in the guitar
+> and correct the schematic. The voltage and current budget of the power
+> injector on the TRS ring also still need to be recorded here.
+
+## Clean boost circuit
+
+I built a clean boost based on the TL071 op-amp inside the guitar, based on
+the MXR Micro Amp. The gain works out to about 1 + 56 kΩ / (266 kΩ + 2.7 kΩ)
+≈ 1.21, so just about 1:1.
+
+The motivation here is not to produce a louder output, but to convert the
+high impedance from the pickups into a low impedance signal to drive over the
+patch cord. Even with the 20 foot patch cord I regularly use I can slightly
+hear a difference with the tonal quality and the sustain of some higher
+pitched notes when using the clean boost vs not using the clean boost.
+
+It is powered by a stereo jack. The ring connector on the TRS connector
+supplies power into the guitar from a pedalboard power injector box I made,
+through a diode and an internal DC-DC converter. A relay (Coto 2342) connects
+the jack tip to the preamp output when power is present, and falls back to
+the passive volume-control output when it is not, so the guitar still works
+as a regular passive guitar on a plain mono cable.
+
+The clean boost circuit facilitated upgrading the jack connector. I got a
+really good Switchcraft model, which randomly did not come with the mounting
+hardware. A trip to the hardware store found some more special ass nut to fit
+it, and then more drilling to make it fit. The jack now holds the patch cord
+very well, and being fully shielded is less interface to pick up noise like
+the old one was.
+
+## Locking tuners
+
+I replaced the stock tuners with locking tuners. These allow me to wind the
+strings a little easier without needing to wind the string around a bunch of
+times. I don't really need them with the locking nut, but I was curious what
+they were about. I also wanted to replace the standard tuners because several
+of them had a lot of random backlash and that made tuning somewhat
+challenging.
+
+## Actual Floyd Rose trem
+
+I got tired of the shitty edge trem. The tremolo bar was so loose it was not
+even useable. The shitty zinc block under it was not very tonally pleasing to
+me, and the edges of the metal of the bridge against the posts were all
+shitty and worn in. Because its a shitty bridge.
+
+The actual Floyd Rose trem has a good feel to it, I think. I got the fat
+brass sustain block to go with it, so more of a different sound from that as
+well. I first ordered the 37 mm block, but it was just a bit too big to allow
+me to get the back cover onto the guitar, and would touch your body as you
+played. I later ordered a 32 mm block.
 
 ## Background
 
-I got this in 2009 from Fleet Pro sound. I think for what ever reason I was missing my Mexican Strat after I sold it before moving back to Winnipeg following the intern at Nortel. By now I was back in Ottawa and had wanted to get back into Guitar.
+I got this in 2009 from Fleet Pro Sound. I think for whatever reason I was
+missing my Mexican Strat after I sold it before moving back to Winnipeg
+following the intern at Nortel. By now I was back in Ottawa and had wanted to
+get back into guitar.
 
 I tried to get into playing it but it sounded terrible.
 
 So it sat in the furnace room for like a decade.
 
-Now I brought it out, changed the pickups and the wiring and it is awesome again.
+Now I brought it out, changed the pickups and the wiring and it is awesome
+again.
 
-## Switch Function
+I have a long history of modding guitars going back to the 1990s, when the
+guitar I had in high school (a Mexican Fender Stratocaster) got the same
+multi-switch treatment, with three Seymour Duncan Hot Rails pickups.
 
-There are eight switches on the control panel.
+This repository was archived when I thought I was done with this guitar and
+not going to update it more, until I tried to play it and the switch was
+corroded and not working, the patch cord jack was flaky, and the knob was
+loose. Enough to warrant a tune-up, and that led to the simplification above.
 
-Seven of the switches work to change the pickup configuration.
+## History
 
-The eigth switch is a cut out for the tone circuit.
+The earlier eight-switch configuration, with its 20 modes, waveform analysis,
+and the custom aluminium pickguard, is documented in
+[docs/history-eight-switch.md](docs/history-eight-switch.md). The build log
+from that era is in [CHANGES.md](CHANGES.md).
 
-![fig1](doc/switch_configuration.png)
-(diagram not to scale)
-
-* six toggle switches.
-* two push pull switches on the potentiometers.
-
-Table 1 below explains what each switch does.
-
-| Switch | Description                | Up | Down |
-|:-------|:---------------------------|:---|:-----|
-| S1     | Phase invert bridge pickup | Neck pickup phase is inverted from the bridge pickup | Neck pickup phase is the same as the bridge pickup |
-| S2     | Neck pickup high side      | Connected to bridge low side | Connected to output
-| S3     | Neck pickup low side       | Connected to bridge high side | Connected to ground
-| S4     | Bridge pickup high side    | Connected to neck pickup low side | Connected to output |
-| S5     | Bridge pickup low side     | Connected to neck pickup high side | Connected to ground |
-| S6     | Neck coil split            | Nck pickup in series (humbuck) mode | Neck pickup in single (parallel) coil mode |
-| S7     | Bridge coil split          | Bridge pickup in series (humbuck) mode | Bridge pickup in single (parallel) coil mode |
-
-And table 2 below explains the modes
-
-![table 2](doc/switch_modes.png)
-
-There are 20 tone possibilities.
-
-> This does not include the other permutation of having the pickups in series. The setup shown here with [S2, S4, S3, S5] i [D, U, U, D] has the bridge pickup connecting to the the output jack, then to the neck pickup, then to the ground.
->
-> If we had [S2, S4, S3, S5] as [U, D, D, U] that would connect the bridge pickup to the output jack, then to the neck pickup, then to ground.
->
-> However this is tonally identical, so the permutation was omitted.
-
-## Schematic
-
-For those interested.
-
-![schematic](doc/schematic_v2.png)
-
-The function of series/parallel for the pickups is done with S2, S3, S4, and S5. These are DPDT toggle switches, but I am only using 1 pole on each switch.
-
-> This was just my idea for how to make two pick ups be
->
-> * none
-> * just one
-> * just the other
-> * both in parallel
-> * both in series
->
-> If you have any ideas for how I could do this better I am excited to learn.
-
-The S6 and S7 used to be phase control switches. Where each pickup went into these to reverse the phase. I later realized that with only two pickups I do not require two switches. This was because my previous guitar had three pickups and I put in three phase switches, one for each pick up. But here with two pickups, if I move both switches the pick ups are just back in phase with each other again. So if I have only one switch then the pick ups will be out of phase, and it does not matter which pick up is the out of phase one. I moved the phase control switch to the S1 (the push/pull switch in the volume pot) and made these S6 and S7 be the coil split controls for each pickup.
-
-I do not actually split the coils, just follow the Seymour Duncan wiring guide for series / parallel. Basically the white and red wires are not hard soldered to each other, but to the switch.
-
-I wired the tone circuit to be a grease bucket tone mod (search the Internet). The S8 is not really needed if we crank the tone knob all the way off I find. I might rewire this later to do something else.
-
-## Application
-
-Some practical tone settings that are similar to other guitars or styles of playing.
-
-| Mode                 | S1 | S2 | S3 | S4 | S5 | S6 | S7 | Notes |
-|:---------------------|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:------|
-| A Stratocaster sound | D  | U  | D  | D  | D  | D  | D  | Just the bridge pick up, single coil mode |
-| A Telecaster sound   | D  | D  | U  | D  | D  | D  | D  | Just the neck pickup, single coil mode |
-| Heavy and Loud       | D  | D  | U  | U  | D  | U  | U  | Both pickups in humbuck mode and series |
-
-I will expand the "sounds like a " table as I play with it more.
-
-## Waveform Analysis
-
-Hooking the guitar directly up to an oscilloscope.
-Trying to strike the low E string the same way each time.
-
-## Single Pickup
-
-The main difference here is changing the single coil to double coils
-
-| Pickup | Single coil | Humbucking | Change |
-|:-----|:---------|:------|:--|
-| **Bridge** | ![mode1](doc/mode1.png) | ![mode2](doc/mode2.png) | S7 |
-| **Neck**   | ![mode3](doc/mode3.png) | ![mode4](doc/mode4.png) | S6 |
-
-## Pickups in Parallel
-
-| Phase | Neck (S) Bridge (S) | Neck (S) Bridge (H) | Neck (H) Bridge (S) | Neck (H) Bridge (H) |
-|:-|:-|:-|:-|:-|
-| **In Phase** | ![mode5](doc/mode5.png) | ![mode6](doc/mode6.png) | ![mode7](doc/mode7.png) | ![mode8](doc/mode8.png) |
-| **Out Phase** | ![mode9](doc/mode9.png) | ![mode10](doc/mode10.png) | ![mode11](doc/mode11.png) | ![mode12](doc/mode12.png) |
-
-## Pickups in Series
-
-| Phase | Neck (S) Bridge (S) | Neck (S) Bridge (H) | Neck (H) Bridge (S) | Neck (H) Bridge (H) |
-|:-|:-|:-|:-|:-|
-| **In Phase** | ![mode13](doc/mode13.png) | ![mode14](doc/mode14.png) | ![mode15](doc/mode15.png) | ![mode16](doc/mode16.png) |
-| **Out Phase** | ![mode17](doc/mode17.png) | ![mode18](doc/mode18.png) | ![mode19](doc/mode19.png) | ![mode12](doc/mode20.png) |
-
-## Custom Aluminum Pick Guard
-
-I removed the middle pick up. I did not have any use for it. This left a hole where the pick up used to be. I tried covering it with shiny furnace pipe tape. And later a piece of a CD-ROM. But no matter what i did it looked pretty Ghetto.
-
-If I could have built a sustainer pickup it would have fit nicely into the slot. But I have not been able to overcome several technical challenges of making this work. Mostly the magnetic fields from the coil in middle position interfere with the other pickups.
-
-So I took the plastic pick guard to a water jet cutting place in town and had them make me a pick guard out of 1/8" aluminum. It had the same holes as the switch configurations from before too.
-
-I attached the pick guard using some hex cap machine bolts that attach to wood screw ancher nuts in the body. I had to drill out a larger hole to screw the nuts into the body.
-
-I liked the effect so much I went and modified my Fender Squire bass to be the same as well. I don't have a project for the bass, it just follows the evolution of the guitar.
-
-The result is something I think is very visually stunning but also provides a bit more of a resonance to the sound of the guitar, I think anyway.
-
-## Clean Boost Circuit
-
-I built a clean boost based on the TL071 op-amp inside the guitar.
-
-It is powered by a stereo jack. The ring connector on the TRS connector can supply 9V into the guitar. An internal DC-DC converter steps it up to 12V. The gain is fixed to be just about 1:1.
-
-The motivation here is not to produce a louder output, but to convert the high impedence from the pickups into a low impedence signal to drive over the patchcord.
-
-Even with the 20 foot patch cord I regularly use I can slightly hear a difference with the tonal quality and the sustain of some higher pitched notes when using the clean boost vs not using the clean boost.
-
-The clean boost circuit facilitated upgrading the jack connector. I got a really good Switchcraft model. Which randomly did not come with the mounting hardware. A trip to the hardware store found some more special ass nut to fit it. And then more drilling to make it fit. The jack now holds the patch cord very well. And being fully shielded is less interface to pick up noise like the old one was.
-
-## Locking tuners
-
-I replaced the stock tuners with locking tuners. These allow me to wind the strings a little easier without needing to wind the string around a bunch of times. I don't really need them with the locking nut, but I was curious what they were about. I also wanted to replace the standard tuners because several of them had a lot of random backlash and that made tuning somewhat challenging.
-
-## Actual Floyd Rose Trem
-
-I got tired of the shitty edge trem. The tremmolo bar was so loose it was not even useable. The shitty zinc block under it was not very tonally pleasing to me. And the edges of the metal of the bridge against the posts were all shitty and worn in. Because its a shitty bridge.
-
-The actual floyd rose trem has a good feel to it, I think. I got the fat brass sustain block to go with it, so more of a different sound from that as well. I first ordered the 37mm block, but it was just a bit too big to allow me to ge the back cover onto the guitar, and would touch your body as you played. I later ordered a 32mm block.
+Optical pickup experiments for this guitar live in the separate
+[optical_pickup](https://github.com/marsairforce/optical_pickup) repository.
