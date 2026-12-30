@@ -69,15 +69,17 @@ Useful configurations, derived from the schematic:
 
 There is a single 1 MΩ volume control and no tone control.
 
-## Schematic
+## Schematic (old design, captured for completeness)
 
 This work was all iterative, so there was no schematic for it until
 2026-12-30, when I drew one: pickup switching, volume, preamp, relay, TRS
-power, and the DC-DC converter.
+power, and the DC-DC converter. This is the old design, captured for
+completeness so it is not lost; treat it as a record of how it was done,
+not as a verified as-built or a build specification for a new one.
 
-![Current wiring schematic](doc/current-wiring-schematic.png)
+![Old design wiring schematic](doc/old-design-wiring-schematic.png)
 
-![Current preamp schematic](doc/current-preamp-schematic.png)
+![Old design preamp schematic](doc/old-design-preamp-schematic.png)
 
 The KiCad source for this schematic, and the FreeCAD model for the printed
 pickguard, are not in this repository yet. The `wiring/` and `preamp/`

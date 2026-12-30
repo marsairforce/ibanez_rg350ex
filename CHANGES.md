@@ -20,7 +20,8 @@ configuration needs. Arbitrary pickguards with arbitrary holes are quick now,
 compared with $60 blanks and an afternoon with a drill and box cutter.
 
 The clean boost and TRS power work was iterative with no schematic, so I drew
-one today. The KiCad source and the FreeCAD pickguard model are still local
+one today to capture the old design for completeness. The KiCad source and
+the FreeCAD pickguard model are still local
 and need to be filed into this repository. The eight-switch documentation
 moved to `docs/history-eight-switch.md`.
 
