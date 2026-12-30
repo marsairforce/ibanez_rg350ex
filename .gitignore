@@ -4,3 +4,18 @@
 *.FCBak
 .history/
 
+# KiCad backup and autosave files
+*-bak
+*.kicad_pcb-bak
+*-save.pro
+*-save.kicad_pcb
+_autosave-*
+*.lck
+
+# FreeCAD backup files
+*.FCStd1
+*.FCStd2
+
+# Editor and OS noise
+*~
+.DS_Store
