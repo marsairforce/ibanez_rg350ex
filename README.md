@@ -6,11 +6,10 @@ I can always remember how my guitar works, and partly in hopes it will be
 interesting or thought provoking to other musicians. Feedback and ideas to
 improve things are welcome.
 
-![The guitar in its earlier eight-switch, aluminium-pickguard configuration](photos/IMG_5855.jpg)
+![The guitar as it stands, with the printed pickguard, four toggles and one volume control](photos/2026/IMG_1523.jpg)
 
-*The guitar in its earlier configuration. A photo of the whole guitar with
-the current printed pickguard still needs to be added; the printed guard
-itself is shown below.*
+*The guitar as it stands now: printed pickguard, four toggles, one volume
+control, no tone knob.*
 
 ## Current configuration
 

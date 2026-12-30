@@ -8,6 +8,8 @@
 > four-toggle wiring got here. None of the switch positions below apply to the
 > guitar as it stands now.
 
+![The guitar in its eight-switch, aluminium-pickguard configuration](../photos/IMG_5855.jpg)
+
 ## Switch Function
 
 There are eight switches on the control panel.
