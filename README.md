@@ -8,8 +8,9 @@ improve things are welcome.
 
 ![The guitar in its earlier eight-switch, aluminium-pickguard configuration](photos/IMG_5855.jpg)
 
-*The guitar in its earlier configuration. A photo of the current printed
-pickguard still needs to be added.*
+*The guitar in its earlier configuration. A photo of the whole guitar with
+the current printed pickguard still needs to be added; the printed guard
+itself is shown below.*
 
 ## Current configuration
 
@@ -38,7 +39,15 @@ the old one, traced it, adjusted it, and printed it with only the holes the
 current configuration needs, then moved the parts over. Being able to make
 any arbitrary pickguard with arbitrary holes pretty quickly is a big change
 from buying pickguard blanks for $60 and spending an afternoon with a drill
-and box cutter manipulating the cutouts.
+and box cutter manipulating the cutouts. The FreeCAD model is
+[pickguard.FCStd](pickguard.FCStd).
+
+![Aluminium pickguard beside the printed replacement](photos/2026/20261209_212721.png)
+
+*Left: the old aluminium guard with its eight-switch holes. Right: the
+printed guard with four toggle holes and one volume hole.*
+
+![Printed pickguard in the slicer](photos/2026/20261209_212325.png)
 
 The guitar sounds and works great now.
 
@@ -81,9 +90,10 @@ not as a verified as-built or a build specification for a new one.
 
 ![Old design preamp schematic](doc/old-design-preamp-schematic.png)
 
-The KiCad source for this schematic, and the FreeCAD model for the printed
-pickguard, are not in this repository yet. The `wiring/` and `preamp/`
-folders hold the older KiCad projects from the eight-switch era.
+The KiCad source is in [wiring/](wiring/): `ibanez.kicad_sch` is the top
+sheet (pickup switching, volume, relay, TRS power, DC-DC converter) and
+`preamp.kicad_sch` is the hierarchical preamp sheet. The [preamp/](preamp/)
+folder holds the separate preamp board project.
 
 > **Known schematic typo:** U2 is labelled TEC3-2410UI, which is a 3.3 V
 > output variant and is not the part intended. The converter is something
