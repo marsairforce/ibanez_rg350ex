@@ -1,4 +1,6 @@
 (sym_lib_table
-  (lib (name ibanez)(type Legacy)(uri /home/thein/workspace/ibanez_rg350ex/wiring/ibanez.lib)(options "")(descr ""))
-  (lib (name ibanez-rescue)(type Legacy)(uri ${KIPRJMOD}/ibanez-rescue.lib)(options "")(descr ""))
+	(version 7)
+	(lib (name "ibanez") (type "Legacy") (uri "/home/thein/workspace/ibanez_rg350ex/wiring/ibanez.lib") (options "") (descr ""))
+	(lib (name "ibanez-rescue") (type "Legacy") (uri "${KIPRJMOD}/ibanez-rescue.lib") (options "") (descr ""))
+	(lib (name "ibanez-cache") (type "Legacy") (uri "/data/vol1/Project/active/ibanez_rg350ex/wiring/ibanez-cache.lib") (options "") (descr "Legacy project cache library"))
 )

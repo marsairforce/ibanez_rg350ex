@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "preamp-cache") (type "Legacy") (uri "/data/vol1/Project/active/ibanez_rg350ex/preamp/preamp-cache.lib") (options "") (descr "Legacy project cache library"))
+)

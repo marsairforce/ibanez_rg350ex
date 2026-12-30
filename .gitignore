@@ -1,5 +1,8 @@
 *.bak
 *.bck
+*.lck
+*.FCBak
+.history/
 
 # KiCad backup and autosave files
 *-bak
