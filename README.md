@@ -83,12 +83,13 @@ The KiCad source for this schematic, and the FreeCAD model for the printed
 pickguard, are not in this repository yet. The `wiring/` and `preamp/`
 folders hold the older KiCad projects from the eight-switch era.
 
-> **To verify:** the schematic labels the DC-DC converter U2 as a
-> TEC3-2410UI. That part number is the 3.3 V output variant, which does not
-> match the 12 V rail described below (that would be a TEC3-2412UI) or what
-> a TL071 wants for a supply. The symbol is probably a placeholder for
-> whatever variant is actually in the guitar. Check the part in the guitar
-> and correct the schematic. The voltage and current budget of the power
+> **Known schematic typo:** U2 is labelled TEC3-2410UI, which is a 3.3 V
+> output variant and is not the part intended. The intended converter is
+> something like a RAC20-15DK; the exact part number still needs to be
+> confirmed and the symbol corrected in KiCad. Note that a RAC20-15DK
+> itself is a mains-input AC/DC module with ±15 V outputs, so if that is
+> the exact part, it belongs in the pedalboard injector box rather than in
+> the guitar on the TRS ring. The voltage and current budget of the power
 > injector on the TRS ring also still need to be recorded here.
 
 ## Clean boost circuit
