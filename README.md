@@ -1,6 +1,7 @@
 # Ibanez RG350EX
 
-An Ibanez RG350EX with two Seymour Duncan Invader pickups, custom switching,
+An Ibanez RG350EX with two Seymour Duncan Invader pickups
+([SH-8b bridge / SH-8n neck notes](docs/invader-pickups.md)), custom switching,
 and an onboard clean boost. This is partly an instruction manual for myself so
 I can always remember how my guitar works, and partly in hopes it will be
 interesting or thought provoking to other musicians. Feedback and ideas to
